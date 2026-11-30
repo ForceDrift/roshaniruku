@@ -201,6 +201,6 @@ Non-parametric methods are good for estimating complex non-linear $f$ because th
 
 ### Code
 
-Implemented on GitHub on the previous page. Exercise code is linked on the book overview page.
+Exercise code is available in the [ISLR notes repository](https://github.com/ForceDrift/islr-notes).
 
 [Back to chapter notes]({{ '/books/introduction-to-statistical-learning/' | relative_url }})
