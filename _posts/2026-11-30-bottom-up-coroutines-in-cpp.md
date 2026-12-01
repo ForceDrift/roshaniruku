@@ -5,6 +5,9 @@ author: Roshan Iruku
 layout: post
 permalink: /posts/bottom-up-coroutines-in-cpp/
 description: "A bottom-up tour of C++ coroutines: frames, promises, awaiters, symmetric transfer, future adapters, race conditions, testing, and benchmarks."
+image:
+  path: /assets/img/posts/bottom-up-coroutines/thread-execution-banner.png
+  alt: "Coroutine and function execution on a thread"
 view_key: bottom-up-coroutines-in-cpp
 categories: ["C++"]
 tags:
