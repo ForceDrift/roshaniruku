@@ -16,7 +16,7 @@ toc: true
 views: true
 ---
 
-The reason I made this guide is because coroutines in C++ are one of the hardest, if not the hardest, C++ concepts other than CRTP to understand. This blog post covers a bottom-up approach for **coroutines**, ranging from the initial use case in IO-bound work to their internals and how to design coroutines for specific purposes. We then discuss how `std::execution` ties into coroutines for C++26.
+The reason I made this guide is because coroutines in C++ are one of the hardest, if not the hardest, C++ concepts other than CRTP to understand. This blog post covers a bottom-up approach for **coroutines**, ranging from the initial use case in IO-bound work to their internals and how to design coroutines for specific purposes.
 
 ## What are Coroutines
 
