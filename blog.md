@@ -26,16 +26,6 @@ description: "Notes on modern C++, systems programming, performance, concurrency
   <div class="blog-list">
     {% for post in site.posts %}
       <article class="blog-card" data-tags="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}">
-        {% assign preview = post.image.path | default: post.image %}
-        {% if preview %}
-          <a
-            class="blog-card-thumb"
-            href="{{ post.url | relative_url }}"
-            aria-label="Read {{ post.title | escape }}"
-            style="background-image: url('{{ preview | relative_url }}');"
-          ></a>
-        {% endif %}
-
         <div class="blog-card-meta">
           <span>{{ post.date | date: '%b %-d, %Y' }}</span>
           <span class="blog-meta-dot">&middot;</span>
