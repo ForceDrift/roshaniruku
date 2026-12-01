@@ -796,6 +796,26 @@ body:has(.note-article) {
   border-bottom: 0;
 }
 
+.blog-card-thumb {
+  display: block;
+  aspect-ratio: 40 / 21;
+  margin-bottom: 0.9rem;
+  border-radius: 8px;
+  background-color: var(--img-bg, #f7f7f7);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.blog-card-thumb:hover {
+  opacity: 0.92;
+}
+
+.blog-card-thumb:focus-visible {
+  outline: 2px solid #4d74eb;
+  outline-offset: 2px;
+}
+
 .blog-card-meta {
   display: flex;
   flex-wrap: wrap;
