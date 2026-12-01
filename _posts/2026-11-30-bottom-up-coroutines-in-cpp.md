@@ -18,6 +18,8 @@ views: true
 
 The reason I made this guide is because coroutines in C++ are one of the hardest, if not the hardest, C++ concepts other than CRTP to understand. This blog post covers a bottom-up approach for **coroutines**, ranging from the initial use case in IO-bound work to their internals and how to design coroutines for specific purposes.
 
+This was written while implementing coroutine support for [Meta's Dispenso](https://github.com/facebookincubator/dispenso), so some examples reference Dispenso types such as `dispenso::Future<T>` and `dispenso::ThreadPool`.
+
 ## What are Coroutines
 
 In essence, coroutines are program components that can pause execution and resume later while preserving their local state, supporting cooperative multitasking and asynchronous code.
@@ -369,11 +371,11 @@ When the coroutine reaches its final suspension point, the final awaiter is invo
 
 Otherwise, we return `std::noop_coroutine()`. If a coroutine finishes and discovers there is **no next coroutine to resume**, `await_suspend` still needs to return a valid, non-null handle.
 
-## Implementing with `std::future`
+## Implementing with `dispenso::Future<T>`
 
 So far, we've built our own `Task<T>` abstraction to control where a coroutine resumes execution. However, not every asynchronous operation in a C++ application is implemented using coroutines.
 
-Many existing asynchronous APIs use futures to represent the eventual result of an operation.
+Many existing asynchronous APIs use futures to represent the eventual result of an operation. In this section, we'll adapt [Dispenso](https://github.com/facebookincubator/dispenso)'s `dispenso::Future<T>` to the C++ coroutine protocol.
 
 For example, a future represents a value that may not be available yet but will become available at some point in the future.
 
@@ -381,7 +383,7 @@ We want to be able to write something like this:
 
 ```cpp
 Task<int> calculate() {
-    Future<int> future = start_async_operation();
+    dispenso::Future<int> future = start_async_operation();
 
     int result = co_await future;
 
@@ -400,7 +402,7 @@ Our future already represents an asynchronous operation, but it does not necessa
 ```cpp
 template <typename T>
 struct FutureAwaiter {
-    explicit FutureAwaiter(Future<T> future)
+    explicit FutureAwaiter(dispenso::Future<T> future)
         : future_(std::move(future)) {}
 
     bool await_ready() const {
@@ -414,11 +416,11 @@ struct FutureAwaiter {
     T await_resume();
 
 private:
-    Future<T> future_;
+    dispenso::Future<T> future_;
 };
 ```
 
-The awaiter owns a `Future<T>` and is responsible for coordinating the future's completion with the suspended coroutine.
+The awaiter owns a `dispenso::Future<T>` and is responsible for coordinating the future's completion with the suspended coroutine.
 
 ### Checking whether the future is ready
 
@@ -587,12 +589,12 @@ For copy-constructible types, we use `get()`. For non-copyable types, we use `ta
 This allows the awaiter to support both copyable and move-only result types.
 
 ```cpp
-Future<int> integer_future;
-Future<std::unique_ptr<int>> pointer_future;
-Future<void> void_future;
+dispenso::Future<int> integer_future;
+dispenso::Future<std::unique_ptr<int>> pointer_future;
+dispenso::Future<void> void_future;
 ```
 
-### Making `Future<T>` directly awaitable
+### Making `dispenso::Future<T>` directly awaitable
 
 We now have an awaiter, but we still need a way for the compiler to discover it when encountering `co_await`.
 
@@ -602,7 +604,7 @@ For lvalue futures:
 
 ```cpp
 template <typename T>
-auto operator co_await(Future<T>& future) {
+auto operator co_await(dispenso::Future<T>& future) {
     return detail::FutureAwaiter<T>{future};
 }
 ```
@@ -611,7 +613,7 @@ For rvalue futures:
 
 ```cpp
 template <typename T>
-auto operator co_await(Future<T>&& future) {
+auto operator co_await(dispenso::Future<T>&& future) {
     return detail::FutureAwaiter<T>{
         std::move(future)
     };
@@ -620,7 +622,7 @@ auto operator co_await(Future<T>&& future) {
 
 Providing both overloads allows us to await either an existing future or a temporary future.
 
-The awaiter takes ownership of its own future object. For the lvalue overload, this means the `Future<T>` must be copyable. For the rvalue overload, ownership is transferred through move construction.
+The awaiter takes ownership of its own future object. For the lvalue overload, this means the `dispenso::Future<T>` must be copyable. For the rvalue overload, ownership is transferred through move construction.
 
 ## Writing Tests using GoogleTest and Sanitizers
 
@@ -738,31 +740,31 @@ Testing was particularly important when integrating futures with coroutines. It 
 
 ## Benchmarking and Profiling
 
-After implementing our coroutine abstraction, I wanted to understand how it compared to Dispenso's existing `Future<T>` implementation.
+After implementing our coroutine abstraction, I wanted to understand how it compared to Dispenso's existing `dispenso::Future<T>` implementation.
 
 I ran a series of benchmarks on macOS (ARM64, 10-core), comparing coroutine-based tasks against futures across different asynchronous execution patterns.
 
-| Pattern                   | `Task<T>`  | `Future`   | Faster       |
-| ------------------------- | ---------: | ---------: | ------------ |
-| Sync chain (depth 1)      | 30.3 ns    | 8.42 ns    | Future 3.6x  |
-| Sync chain (depth 8)      | 154 ns     | 3,740 ns   | Task 24.3x   |
-| Sync chain (depth 32)     | 570 ns     | 15,908 ns  | Task 27.9x   |
-| Pool dispatch (1 task)    | 4,259 ns   | 173 ns     | Future 24.6x |
-| Pool chain (4 hops)       | 246,207 ns | 1,372 ns   | Future 179x  |
-| Pool chain (16 hops)      | 132,192 ns | 5,775 ns   | Future 22.9x |
-| Fan-out/fan-in (8 tasks)  | 21,918 ns  | 11,614 ns  | Future 1.9x  |
-| Fan-out/fan-in (32 tasks) | 25,770 ns  | 42,821 ns  | Task 1.7x    |
-| Pending future            | 8,180 ns   | 2,101 ns   | Future 3.9x  |
+| Pattern                   | `Task<T>`  | `dispenso::Future` | Faster             |
+| ------------------------- | ---------: | -----------------: | ------------------ |
+| Sync chain (depth 1)      | 30.3 ns    | 8.42 ns            | dispenso::Future 3.6x  |
+| Sync chain (depth 8)      | 154 ns     | 3,740 ns           | Task 24.3x         |
+| Sync chain (depth 32)     | 570 ns     | 15,908 ns          | Task 27.9x         |
+| Pool dispatch (1 task)    | 4,259 ns   | 173 ns             | dispenso::Future 24.6x |
+| Pool chain (4 hops)       | 246,207 ns | 1,372 ns           | dispenso::Future 179x  |
+| Pool chain (16 hops)      | 132,192 ns | 5,775 ns           | dispenso::Future 22.9x |
+| Fan-out/fan-in (8 tasks)  | 21,918 ns  | 11,614 ns          | dispenso::Future 1.9x  |
+| Fan-out/fan-in (32 tasks) | 25,770 ns  | 42,821 ns          | Task 1.7x          |
+| Pending future            | 8,180 ns   | 2,101 ns           | dispenso::Future 3.9x  |
 
 ### Understanding the results
 
-Coroutines perform particularly well as the chain gets deeper. At depth 1, `Future` is faster, but at depths 8 and 32, `Task<T>` becomes significantly faster.
+Coroutines perform particularly well as the chain gets deeper. At depth 1, `dispenso::Future` is faster, but at depths 8 and 32, `Task<T>` becomes significantly faster.
 
-One possible explanation is that `Future::then` creates and links continuations for each operation, whereas coroutine execution uses coroutine frames and symmetric transfer between tasks.
+One possible explanation is that `dispenso::Future::then` creates and links continuations for each operation, whereas coroutine execution uses coroutine frames and symmetric transfer between tasks.
 
 ### Thread-pool dispatch and chaining
 
-Interestingly, `Future` performs considerably better in these benchmarks. The `Future` implementation is particularly efficient for the tested `async` and `then` scheduling patterns.
+Interestingly, `dispenso::Future` performs considerably better in these benchmarks. The `dispenso::Future` implementation is particularly efficient for the tested `async` and `then` scheduling patterns.
 
 Our coroutine implementation introduces additional overhead through `sync_wait`, coroutine frame management, and `schedule_on`.
 
@@ -774,7 +776,7 @@ Both implementations use Dispenso (the project where I implemented these corouti
 
 ### Awaiting a pending future
 
-Directly calling `Future::get()` is faster than awaiting the future through `Task<T>` in this benchmark.
+Directly calling `dispenso::Future::get()` is faster than awaiting the future through `Task<T>` in this benchmark.
 
 This is expected to be an important consideration when deciding whether an operation should use a coroutine abstraction or a direct future-based interface.
 
