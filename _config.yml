@@ -82,6 +82,11 @@ analytics:
 pageviews:
   provider: # now only supports 'goatcounter'
 
+# Lightweight view counter used by the blog and post layouts.
+# Counts are stored by Abacus (https://abacus.jasoncameron.dev).
+views:
+  namespace: roshaniruku-github-io
+
 # Prefer color scheme setting.
 #
 # Note: Keep empty will follow the system prefer color by default,

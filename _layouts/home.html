@@ -29,11 +29,20 @@ layout: default
         {% for post in recent %}
           <li>
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            <span>{{ post.date | date: '%b %Y' }}</span>
+            <span class="chip-post-meta">
+              {{ post.date | date: '%b %Y' }}
+              <span class="chip-post-dot">&middot;</span>
+              {% include read-time.html content=post.content prompt=false lang='en' %}
+              <span class="chip-post-dot">&middot;</span>
+              <span class="post-views" data-view-key="{{ post.view_key | default: post.slug }}">
+                <i class="fas fa-eye fa-fw"></i>
+                <span class="view-count">&mdash;</span>
+              </span>
+            </span>
           </li>
         {% endfor %}
       </ul>
-      <a class="chip-more" href="{{ '/archives/' | relative_url }}">All posts &rarr;</a>
+      <a class="chip-more" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
     </section>
   {% endif %}
 
@@ -46,3 +55,5 @@ layout: default
     {% endif %}
   </footer>
 </div>
+
+<script src="{{ '/assets/js/views.js' | relative_url }}" data-namespace="{{ site.views.namespace | default: 'roshaniruku-github-io' }}" defer></script>
