@@ -8,9 +8,8 @@ permalink: /books/introduction-to-statistical-learning/
   <p class="book-authors"><strong>Authors:</strong> Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani</p>
   <p class="book-desc">An accessible introduction to statistical learning and machine learning.</p>
   <div class="book-links">
-    <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">Official book website</a>
-    <a href="https://hastie.su.domains/ISLR2/ISLRv2_corrected_June_2023.pdf.download.html" target="_blank" rel="noopener noreferrer">Read the PDF</a>
     <a href="https://github.com/ForceDrift/islr-notes" target="_blank" rel="noopener noreferrer">Exercise code</a>
+    <a href="{{ '/problem-sets/' | relative_url }}">Problem Sets</a>
   </div>
 </div>
 

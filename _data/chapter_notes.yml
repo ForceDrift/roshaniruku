@@ -5,3 +5,9 @@
   image: "/assets/img/chapter-notes/statistical-learning-cover.png"
   aspect: "1082 / 394"
   link: "/books/introduction-to-statistical-learning/statistical-learning/"
+
+- date: "Dec 08, 2026"
+  read_time: "15 min"
+  title: "Linear Regression"
+  subtitle: "Implementing linear regression from scratch, grounded in ISLR."
+  link: "/books/introduction-to-statistical-learning/linear-regression/"
