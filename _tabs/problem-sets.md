@@ -15,7 +15,7 @@ order: 6
 |---|---|---|
 | Ch. 1–2 (Foundations, Linear Algebra & Probability Prerequisites) | [Mathematics for Machine Learning, Ch. 2–4](https://mml-book.github.io/) | [PDF]({{ '/assets/pdfs/problem-sets/mml-book.pdf' | relative_url }}) |
 | Ch. 2–3 (Bias-Variance Decomposition, KNN vs. Linear, Subset/Ridge) | [Stanford STATS 315A Homework 1](https://web.stanford.edu/class/stats315a/Exercises/homework_1.pdf) | [PDF]({{ '/assets/pdfs/problem-sets/stats315a-homework_1.pdf' | relative_url }}) |
-| Ch. 2–3 (MLE Derivations, Estimator Bias, MSE Decomposition) | [MIT 6.867 Problem Set 1 Solutions](http://www.ai.mit.edu/courses/6.867-f04/hw1/hw1_solutions.pdf) | [PDF]({{ '/assets/pdfs/problem-sets/mit-6.867-hw1_solutions.pdf' | relative_url }}) |
+| Ch. 2–3 (MLE Derivations, Estimator Bias, MSE Decomposition) | [MIT 6.867 Problem Set 1 Solutions](https://www.ai.mit.edu/courses/6.867-f04/hw1/hw1_solutions.pdf) | [PDF]({{ '/assets/pdfs/problem-sets/mit-6.867-hw1_solutions.pdf' | relative_url }}) |
 | Ch. 4 (Logistic Regression Hessians, LDA/QDA, GDA) | [Stanford CS229 Problem Set 1](https://cs229.stanford.edu/summer2019/ps1.pdf) | [PDF]({{ '/assets/pdfs/problem-sets/cs229-ps1.pdf' | relative_url }}) |
 | Ch. 5–7 (Resampling, Lasso/Ridge Shrinkage, Splines, Additive Models) | [Stanford STATS 315A Homework 3](https://web.stanford.edu/class/stats315a/Exercises/homework_3.pdf) | [PDF]({{ '/assets/pdfs/problem-sets/stats315a-homework_3.pdf' | relative_url }}) |
 | Ch. 6–7 (Regularization, Feature Selection, Kernel Regression) | [MIT 6.867 Problem Set 2](https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/6ec94b9fcb1e56af9ea87be7dbb9b62a_hw2.pdf) | [PDF]({{ '/assets/pdfs/problem-sets/mit-6.867-hw2.pdf' | relative_url }}) |
