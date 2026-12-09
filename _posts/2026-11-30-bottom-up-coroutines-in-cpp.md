@@ -18,7 +18,7 @@ views: true
 
 The reason I made this guide is because coroutines in C++ are one of the hardest, if not the hardest, C++ concepts other than CRTP to understand. This blog post covers a bottom-up approach for **coroutines**, ranging from the initial use case in IO-bound work to their internals and how to design coroutines for specific purposes.
 
-This was written while implementing coroutine support for [Meta's Dispenso](https://github.com/facebookincubator/dispenso), so some examples reference Dispenso types such as `dispenso::Future<T>` and `dispenso::ThreadPool`.
+This was written while implementing coroutine support for [Meta's Dispenso](https://github.com/facebookincubator/dispenso/pull/202), so some examples reference Dispenso types such as `dispenso::Future<T>` and `dispenso::ThreadPool`.
 
 ## What are Coroutines
 
@@ -375,7 +375,7 @@ Otherwise, we return `std::noop_coroutine()`. If a coroutine finishes and discov
 
 So far, we've built our own `Task<T>` abstraction to control where a coroutine resumes execution. However, not every asynchronous operation in a C++ application is implemented using coroutines.
 
-Many existing asynchronous APIs use futures to represent the eventual result of an operation. In this section, we'll adapt [Dispenso](https://github.com/facebookincubator/dispenso)'s `dispenso::Future<T>` to the C++ coroutine protocol.
+Many existing asynchronous APIs use futures to represent the eventual result of an operation. In this section, we'll adapt [Dispenso](https://github.com/facebookincubator/dispenso/pull/202)'s `dispenso::Future<T>` to the C++ coroutine protocol.
 
 For example, a future represents a value that may not be available yet but will become available at some point in the future.
 
